@@ -2,7 +2,7 @@ import { resolve } from "path"
 
 // import react from "@vitejs/plugin-react"
 import { svelte } from "@sveltejs/vite-plugin-svelte"
-import { defineConfig } from "vite"
+import { defaultClientConditions, defineConfig } from "vite"
 import dts from "vite-plugin-dts"
 
 // https://vitejs.dev/config/
@@ -74,6 +74,9 @@ export default defineConfig({
     },
   },
   resolve: {
+    // vite-plugin-svelte 3 replaces Vite 6's defaults; without "browser",
+    // svelte resolves to its server build and onMount never runs.
+    conditions: [...defaultClientConditions],
     alias: {
       "@argent/x-ui/styles": resolve(
         __dirname,
